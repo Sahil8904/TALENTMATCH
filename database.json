@@ -1,0 +1,165 @@
+{
+  "users": [
+    {
+      "id": 1,
+      "email": "sahilpatil@gmail.com",
+      "password": "$2a$10$mHUEeYoG2Dcu3Uns0ksd2.i07ZlslTglWdVP/dBPHGw4qLfkhBK2W",
+      "name": "Sahil",
+      "role": "candidate"
+    },
+    {
+      "id": 2,
+      "email": "company@example.com",
+      "password": "$2a$10$mHUEeYoG2Dcu3Uns0ksd2.i07ZlslTglWdVP/dBPHGw4qLfkhBK2W",
+      "name": "Vercel Careers",
+      "role": "company"
+    },
+    {
+      "id": 3,
+      "email": "sahilpatil2513@gmail.com",
+      "password": "$2a$10$.kLuFKmf5hzE5MN6qlgYw.oPeY5xwdEqc7.vNEmnRxYcCD7yME2de",
+      "name": "Sahil Patil",
+      "role": "candidate"
+    },
+    {
+      "id": 4,
+      "email": "runilmms@gmail.com",
+      "password": "$2a$10$JsPjN.r34sC8COYA0dxTCe4flS1pEhXqKhOpg1DD0B9DOljNLYtYC",
+      "name": "Runil",
+      "role": "company"
+    }
+  ],
+  "jobs": [
+    {
+      "id": "job-1",
+      "title": "Senior Frontend Engineer",
+      "company": "Vercel",
+      "logo": "⚡",
+      "location": "Remote, US",
+      "type": "Full-time",
+      "department": "Engineering",
+      "salary": "$130,000 - $160,000",
+      "experience": "5+ years",
+      "description": "We are looking for a Senior Frontend Engineer to help us build the future of the web. In this role, you will work on the core React frameworks, optimize build tools, and craft highly interactive dashboard experiences for Vercel platform users. You will push the boundaries of web performance and serverless rendering.",
+      "requirements": "Experience with React, Next.js, and TypeScript. In-depth understanding of JavaScript engines, bundlers like Webpack, and CSS frameworks. Passionate about web performance, Core Web Vitals, and responsive UI.",
+      "keywords": "[\"React\",\"Next.js\",\"TypeScript\",\"JavaScript\",\"CSS\",\"Tailwind\",\"Webpack\",\"Vercel\",\"Performance\",\"Lighthouse\",\"API\",\"HTML\"]"
+    },
+    {
+      "id": "job-2",
+      "title": "AI Integration Engineer (Python)",
+      "company": "OpenAI",
+      "logo": "🤖",
+      "location": "San Francisco, CA",
+      "type": "Full-time",
+      "department": "AI Engineering",
+      "salary": "$150,000 - $190,000",
+      "experience": "3+ years",
+      "description": "Join the team deploying frontier AI models. You will be responsible for building high-throughput, low-latency API endpoints in Python that integrate large language models into customer-facing applications. You will optimize inference scaling and backend workflows.",
+      "requirements": "Strong Python programming skills. Experience with FastAPI, Django, or Flask. Knowledge of SQL databases (PostgreSQL) and caching (Redis). Familiarity with Docker, AI model serving, LLMs, and PyTorch is a major plus.",
+      "keywords": "[\"Python\",\"FastAPI\",\"Django\",\"Flask\",\"PostgreSQL\",\"Docker\",\"API\",\"AI\",\"LLM\",\"Redis\",\"PyTorch\",\"SQL\",\"Cloud\"]"
+    },
+    {
+      "id": "job-3",
+      "title": "Lead Cloud Infrastructure Engineer",
+      "company": "HashiCorp",
+      "logo": "☁️",
+      "location": "Remote, UK",
+      "type": "Full-time",
+      "department": "DevOps / SRE",
+      "salary": "£90,000 - £110,000",
+      "experience": "6+ years",
+      "description": "We are looking for an experienced DevOps engineer to run our multi-cloud deployments. You will define infrastructure as code, build automated CI/CD pipelines, and manage container orchestrators to ensure highly available, fault-tolerant platforms.",
+      "requirements": "Expertise in Terraform and Kubernetes is essential. Proficient in Docker and major cloud platforms (AWS/Azure). Solid understanding of Linux systems, GitHub Actions CI/CD pipelines, and config management (Ansible).",
+      "keywords": "[\"Terraform\",\"Kubernetes\",\"Docker\",\"AWS\",\"Azure\",\"CI/CD\",\"Linux\",\"GitHub Actions\",\"Cloud\",\"Ansible\",\"Git\",\"Security\"]"
+    },
+    {
+      "id": "job-4",
+      "title": "Senior Product Designer",
+      "company": "Figma",
+      "logo": "🎨",
+      "location": "San Francisco, CA (Hybrid)",
+      "type": "Full-time",
+      "department": "Design",
+      "salary": "$125,000 - $155,000",
+      "experience": "4+ years",
+      "description": "Design the future of collaborative design tools. You will lead design initiatives from user research, wireframing, high-fidelity UI layout, all the way to interactive prototyping. You will collaborate directly with engineering to expand and maintain our Design System.",
+      "requirements": "Deep proficiency in Figma and UI/UX design principles. Strong portfolio demonstrating web/mobile user experience design, user research, rapid prototyping, design systems, and visual layouts.",
+      "keywords": "[\"Figma\",\"UI/UX\",\"Prototyping\",\"Design System\",\"User Research\",\"Wireframing\",\"Adobe\",\"Interaction Design\",\"Collaboration\",\"Product Design\"]"
+    },
+    {
+      "id": "job-5",
+      "title": "Machine Learning Scientist",
+      "company": "Netflix",
+      "logo": "🍿",
+      "location": "Los Gatos, CA",
+      "type": "Full-time",
+      "department": "Data Science",
+      "salary": "$170,000 - $220,000",
+      "experience": "4+ years",
+      "description": "Netflix is seeking a Machine Learning Scientist to optimize our recommendation algorithms and artwork personalization pipelines. You will design, train, and deploy deep learning models that process massive amounts of consumer interaction data.",
+      "requirements": "Strong background in statistics and machine learning algorithms. Proficient in Python, SQL, and data libraries (Pandas, NumPy, Scikit-Learn). Experience training models with TensorFlow, PyTorch or Keras. Knowledge of big data technologies like Spark is highly valued.",
+      "keywords": "[\"Python\",\"SQL\",\"Machine Learning\",\"Deep Learning\",\"Pandas\",\"NumPy\",\"Scikit-Learn\",\"TensorFlow\",\"Keras\",\"Spark\",\"PyTorch\",\"Data Science\"]"
+    },
+    {
+      "id": "job-1782712135912",
+      "title": "React Developer",
+      "company": "IDBI INtecg",
+      "logo": "I",
+      "location": "Navi Mumbai",
+      "type": "Full-time",
+      "department": "AI Engineering",
+      "salary": "Rs.20000-25000",
+      "experience": "Fresher",
+      "description": "Responsible for building UI interface and maintaing the website",
+      "requirements": "Bachelor of Engineering in Information Technology",
+      "keywords": "[\"React\",\"SQL\",\"Html\",\"CSS\"]"
+    }
+  ],
+  "applications": [
+    {
+      "id": "app-1",
+      "job_id": "job-1",
+      "user_id": 1,
+      "candidate_name": "Sarah Jenkins",
+      "candidate_email": "sarah.jenkins@example.com",
+      "candidate_phone": "+1 (555) 234-5678",
+      "applied_date": "2026-06-25",
+      "status": "Shortlisted",
+      "match_score": 83,
+      "resume_name": "sarah_jenkins_cv.pdf",
+      "resume_text": "SARAH JENKINS - SENIOR FRONTEND DEVELOPER\n          Email: sarah.jenkins@example.com | Phone: +1 (555) 234-5678 | Web: sarahj.dev\n\n          SUMMARY:\n          Passionate Frontend Developer with 5+ years of experience specializing in building highly performant, responsive web applications using React and Next.js. Expert in TypeScript and modern JavaScript. Fluent in styling interfaces with CSS and Tailwind CSS. Experienced in code-splitting and optimizing Webpack configurations for lightning-fast speeds.\n\n          TECHNICAL SKILLS:\n          - Frameworks: React, Next.js, Vue.js\n          - Languages: JavaScript (ES6+), TypeScript, HTML5, CSS3\n          - CSS: Tailwind CSS, styled-components, Sass\n          - Tooling: Webpack, Vite, Babel, Git, Vercel\n          - Optimization: Core Web Vitals, Performance auditing, Lighthouse\n\n          EXPERIENCE:\n          Senior Web Engineer | TechCorp Inc. (2023 - Present)\n          - Re-architected company platform to Next.js, achieving a 40% improvement in Lighthouse performance scores.\n          - Led a team of 4 frontend engineers, designing a custom React-based component library.\n          - Integrated third-party REST and GraphQL APIs using TypeScript.\n          - Deployed app updates onto Vercel infrastructure, configuring edge middleware.\n\n          Software Developer | WebFlow Systems (2021 - 2023)\n          - Developed and maintained critical React dashboard components.\n          - Implemented Tailwind CSS for consistent, responsive responsive designs.\n          - Set up build automation and Webpack optimization rules to reduce bundle sizes.",
+      "matched_keywords": "[\"React\",\"Next.js\",\"TypeScript\",\"JavaScript\",\"CSS\",\"Tailwind\",\"Webpack\",\"Vercel\",\"Performance\",\"Lighthouse\",\"API\",\"HTML\"]",
+      "missing_keywords": "[]"
+    },
+    {
+      "id": "app-2",
+      "job_id": "job-2",
+      "user_id": 1,
+      "candidate_name": "Sarah Jenkins",
+      "candidate_email": "sarah.jenkins@example.com",
+      "candidate_phone": "+1 (555) 234-5678",
+      "applied_date": "2026-06-26",
+      "status": "Pending",
+      "match_score": 54,
+      "resume_name": "john_doe_backend.txt",
+      "resume_text": "JOHN DOE\n          Backend Developer | john.doe@email.com | (555) 876-5432\n\n          PROFESSIONAL SUMMARY:\n          Detail-oriented Software Engineer with 3 years of experience. Experienced in server-side programming using Python. Built and deployed web applications and APIs. Skilled in SQL databases and Docker containers.\n\n          CORE COMPETENCIES:\n          - Languages: Python, JavaScript, Java, SQL\n          - Frameworks: Flask, Express.js\n          - Databases: PostgreSQL, SQLite\n          - DevOps: Docker, Git, AWS (EC2, S3)\n          - Concepts: API design, MVC, RESTful Services\n\n          WORK EXPERIENCE:\n          Backend Developer | SoftSolutions Ltd (2024 - Present)\n          - Maintained Python-based server scripts using Flask.\n          - Optimized PostgreSQL database queries, improving read times by 15%.\n          - Designed RESTful API endpoints for client integrations.\n          - Used Docker to package applications for cloud deployment on AWS.",
+      "matched_keywords": "[\"Python\",\"Flask\",\"PostgreSQL\",\"Docker\",\"API\",\"SQL\",\"Cloud\"]",
+      "missing_keywords": "[\"FastAPI\",\"Django\",\"Redis\",\"PyTorch\",\"AI\",\"LLM\"]"
+    },
+    {
+      "id": "app-1782712223845",
+      "job_id": "job-1782712135912",
+      "user_id": 3,
+      "candidate_name": "Sahil Patil",
+      "candidate_email": "sahilpatil2513@gmail.com",
+      "candidate_phone": "+1 (555) 234-5678",
+      "applied_date": "2026-06-29",
+      "status": "Shortlisted",
+      "match_score": 100,
+      "resume_name": "sahil resume new (1).pdf",
+      "resume_text": "CONTACT   INFO   SAHIL ANIL PATIL  7249504049  sahilpatil8904 @gmail .co  At Post Lodhivali,Tal -  Khalapur,Dist - Raigad -  4 10206  SKILLS     Leadership     Team   Management     Collaboration     Active   listening     Problem   Solving     Team   Work  TECHNICAL   SKILLS     Python     Flask     HtmL/Css     Javascript     SQL     Mongodb     PHP     Node.js  DEVELOPER   TOOLS     Git     Docker     AWS     VS   Code     IntelliJ  CERTIFICATION  OPENEDG:  PCAP:   Programing   Essentials   in  Python (25 apr 2022 )  Web Development   Course   By  Internshal a(2024)  HOBBIES     Cricket      Travelling      Trekking   Personal   Information  ➢   Name   – Sahil Anil Patil  ➢   DOB   –   20 th   j une   2003  ➢   Gender   –   Male  ➢   Nationality   -   Indian  PERSONAL   PROFILE  To   make   a   position   for   myself   in   the   competitive   corporate   world   and   contribute   to   achieving   the  goals on both   professional and personal   level . To work is an environment challenges me to  improve and constantly thrive for perfection in all the tasks allotted to me.  PROJECT  OfflineAdmissionSystem   |   Python,   PyQt5   ,   MySQL,   Docker  •   Developed   a   Modular   Python   applica tion   using   with   MySql   as Database   with   PyQt5   for  the   frontend  •   Implemented   SMTP for   E - mail   authentication  •   Dockerized   the   app   for   easy   configuration  E - Commer ce Website for electronics Product   |   React, Node.js, Express,   Mo July 2022   -   Oct   2022  •   Easy   Course   creation   using   markdown   as   course   template.  •   Multiple   Quiz   for   more   practical   learning.  •   Fast   and   Secure Static   File   and Server   Using   Ngnix   Web   Server  •   SPA   using   React   and   Flask   Restful   AP  Crop   Guru:   Html,   Css   ,   Flask   ,   Logistic   regression     Machine   learning   algorithms   analyze   historical   weather   data   to   predict   weather   pattern     Crop   Guru   provides   agriculture   domain   based   crop   recommendation   to   farmer  EDUCATION  Pillai Hoc College Of Engineering   RASAYANI  Bachelor   of   Engineering   in   Information   Technology   202 1   -   202 5  Reliance Foundation School   Lodhivali  Grade - 88 .46%   20 20   -   202 1  Reliance Foundation School   Lodhivali  Grade - 77.23 %   201 8   -   201 9  INTERNSHIP  AWS   Cloud   Virtual   Internship   (july - sep   202 3 )  Cybersecurity   Virtual   Internship   (mar - may   202 3 )",
+      "matched_keywords": "[\"React\",\"SQL\",\"Html\",\"CSS\"]",
+      "missing_keywords": "[]"
+    }
+  ]
+}

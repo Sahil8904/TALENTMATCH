@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TalentMatch | AI Job Portal & Resume Screener</title>
+  <!-- SEO Meta Tags -->
+  <meta name="description" content="TalentMatch is a premium AI-powered job portal where recruiters can post jobs and candidates can screen and apply for jobs with real-time browser-based AI keyword resume matching.">
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- CSS Stylesheet -->
+  <link rel="stylesheet" href="styles.css">
+  <!-- PDF.js CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.16.105/pdf.min.js"></script>
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body class="light-theme"> <!-- Default to Light Theme! -->
+
+  <!-- AUTHENTICATION CONTAINER (LOGIN/REGISTER) -->
+  <div class="auth-screen active" id="auth-screen">
+    <div class="auth-card glass-panel">
+      <div class="auth-logo">
+        <span class="auth-logo-icon"><i class="fa-solid fa-bolt"></i></span>
+        <span class="auth-logo-text">Talent<span>Match</span></span>
+      </div>
+      
+      <!-- Login / Register Tabs -->
+      <div class="auth-tabs">
+        <button class="auth-tab-btn active" id="tab-login" onclick="switchAuthMode('login')">Sign In</button>
+        <button class="auth-tab-btn" id="tab-register" onclick="switchAuthMode('register')">Create Account</button>
+      </div>
+
+      <!-- Sign In Form -->
+      <form id="login-form" class="auth-form">
+        <h3 class="auth-title">Welcome Back</h3>
+        <p class="auth-subtitle">Sign in to find jobs or screen candidates.</p>
+        
+        <div class="form-group">
+          <label for="login-email" class="form-label">Email Address</label>
+          <input type="email" id="login-email" class="form-control" placeholder="Enter Your Mail" required>
+        </div>
+        
+        <div class="form-group">
+          <label for="login-password" class="form-label">Password</label>
+          <input type="password" id="login-password" class="form-control" placeholder="••••••••" required>
+        </div>
+        
+        <button type="submit" class="btn btn-primary w-100 mt-2">Sign In</button>
+        <p class="auth-toggle-note">Website Made by Sahil:<br>Candidate: <code>sahilpatil@gmail.com</code> / <code>password123</code><br>Company: <code>company@example.com</code> / <code>password123</code></p>
+      </form>
+
+      <!-- Register Form -->
+      <form id="register-form" class="auth-form d-none">
+        <h3 class="auth-title">Create Account</h3>
+        <p class="auth-subtitle">Join us as a candidate or employer.</p>
+        
+        <div class="form-group">
+          <label for="register-name" class="form-label">Full Name / Company Name</label>
+          <input type="text" id="register-name" class="form-control" placeholder="e.g. Sahil or Vercel HR" required>
+        </div>
+
+        <div class="form-group">
+          <label for="register-email" class="form-label">Email Address</label>
+          <input type="email" id="register-email" class="form-control" placeholder="e.g. candidate@example.com" required>
+        </div>
+
+        <div class="form-group">
+          <label for="register-password" class="form-label">Password</label>
+          <input type="password" id="register-password" class="form-control" placeholder="Create password" required>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">I want to...</label>
+          <div class="radio-toggle-group">
+            <label class="radio-label">
+              <input type="radio" name="register-role" value="candidate" checked>
+              <span>Apply for Jobs</span>
+            </label>
+            <label class="radio-label">
+              <input type="radio" name="register-role" value="company">
+              <span>Recruit & Screen</span>
+            </label>
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary w-100 mt-2">Register Account</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- MAIN APP CONTAINER (HIDDEN UNTIL AUTHENTICATED) -->
+  <div class="app-container d-none" id="app-container">
+    
+    <!-- Sidebar Navigation -->
+    <aside class="app-sidebar">
+      <div class="sidebar-header">
+        <div class="logo">
+          <span class="logo-icon"><i class="fa-solid fa-bolt"></i></span>
+          <span class="logo-text">Talent<span>Match</span></span>
+        </div>
+      </div>
+      
+      <nav class="sidebar-nav">
+        <ul>
+          <li class="nav-item active" data-target="job-seeker-view" id="nav-jobs">
+            <a href="#"><i class="fa-solid fa-briefcase"></i> <span>Browse Jobs</span></a>
+          </li>
+          <li class="nav-item" data-target="recruiter-view" id="nav-recruiter">
+            <a href="#"><i class="fa-solid fa-user-tie"></i> <span>Recruiter Panel</span></a>
+          </li>
+          <li class="nav-item" data-target="sandbox-view" id="nav-sandbox">
+            <a href="#"><i class="fa-solid fa-wand-magic-sparkles"></i> <span>AI Screener Sandbox</span></a>
+          </li>
+        </ul>
+      </nav>
+
+      <!-- Active User Profile Widget -->
+      <div class="sidebar-footer">
+        <div class="profile-widget">
+          <div class="profile-avatar" id="avatar-char">U</div>
+          <div class="profile-info">
+            <h4 id="profile-name">User Name</h4>
+            <p id="profile-role">User Role</p>
+          </div>
+          <div class="profile-logout" title="Sign Out" id="btn-logout-sidebar">
+            <i class="fa-solid fa-right-from-bracket"></i>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="app-main">
+      
+      <!-- Topbar Header -->
+      <header class="app-header">
+        <div class="header-search-bar" id="global-search-container">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input type="text" id="job-search-input" placeholder="Search jobs, skills, or companies...">
+        </div>
+        <div class="header-actions">
+          <button class="btn btn-icon theme-toggle-btn" id="theme-toggle" title="Toggle Light/Dark Theme">
+            <i class="fa-solid fa-moon"></i>
+          </button>
+          <div class="notification-badge" title="Notifications">
+            <i class="fa-regular fa-bell"></i>
+            <span class="badge-dot"></span>
+          </div>
+          <button class="btn btn-secondary" id="btn-logout" title="Sign Out"><i class="fa-solid fa-right-from-bracket"></i> Sign Out</button>
+        </div>
+      </header>
+
+      <!-- VIEW: JOB SEEKER DASHBOARD -->
+      <section id="job-seeker-view" class="view-panel active">
+        <div class="view-header">
+          <div>
+            <h1>Discover Opportunities</h1>
+            <p class="text-muted">Find matching vacancies and test your resume score instantly.</p>
+          </div>
+          <div class="filter-controls">
+            <select class="form-select" id="filter-dept">
+              <option value="all">All Departments</option>
+              <option value="Engineering">Engineering</option>
+              <option value="AI Engineering">AI Engineering</option>
+              <option value="DevOps / SRE">DevOps / SRE</option>
+              <option value="Design">Design</option>
+              <option value="Data Science">Data Science</option>
+            </select>
+            <select class="form-select" id="filter-type">
+              <option value="all">All Job Types</option>
+              <option value="Full-time">Full-time</option>
+              <option value="Remote">Remote Only</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="seeker-grid">
+          <!-- Job List Container -->
+          <div class="job-list-container">
+            <h3 class="section-title">Active Vacancies (<span id="job-count">0</span>)</h3>
+            <div class="job-cards-list" id="job-cards-list">
+              <!-- Dynamically populated -->
+            </div>
+          </div>
+
+          <!-- Job Detail & Application Panel -->
+          <div class="job-detail-panel" id="job-detail-panel">
+            <div class="empty-state">
+              <i class="fa-solid fa-briefcase"></i>
+              <h3>Select a job to view details</h3>
+              <p>Click on any job posting on the left to see the description, requirements, and run AI resume matching.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Seeker Applications Tracking Area -->
+        <div class="applications-tracker-section">
+          <h3 class="section-title"><i class="fa-solid fa-list-check"></i> Track Your Applications</h3>
+          <div class="applications-table-wrapper">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Job Posting</th>
+                  <th>Company</th>
+                  <th>Applied Date</th>
+                  <th>Match Score</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="seeker-applications-list">
+                <!-- Dynamically populated -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW: RECRUITER DASHBOARD -->
+      <section id="recruiter-view" class="view-panel">
+        <div class="view-header">
+          <div>
+            <h1>Recruitment Management</h1>
+            <p class="text-muted">Post vacancies and view candidate resumes screened automatically by relevance.</p>
+          </div>
+          <button class="btn btn-success" id="btn-open-post-job"><i class="fa-solid fa-plus"></i> Post New Job</button>
+        </div>
+
+        <!-- Dashboard Stats -->
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-icon purple"><i class="fa-solid fa-briefcase"></i></div>
+            <div class="stat-info">
+              <span class="stat-value" id="stat-active-jobs">0</span>
+              <span class="stat-label">Active Vacancies</span>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon cyan"><i class="fa-solid fa-users"></i></div>
+            <div class="stat-info">
+              <span class="stat-value" id="stat-total-applicants">0</span>
+              <span class="stat-label">Total Applications</span>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon emerald"><i class="fa-solid fa-user-check"></i></div>
+            <div class="stat-info">
+              <span class="stat-value" id="stat-shortlisted">0</span>
+              <span class="stat-label">Shortlisted</span>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon amber"><i class="fa-solid fa-calculator"></i></div>
+            <div class="stat-info">
+              <span class="stat-value" id="stat-avg-score">0%</span>
+              <span class="stat-label">Average Match Score</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="recruiter-grid">
+          <!-- Active Jobs List (Recruiter perspective) -->
+          <div class="recruiter-jobs-table-card card">
+            <div class="card-header">
+              <h3>Active Job Postings</h3>
+            </div>
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Job Title</th>
+                    <th>Department</th>
+                    <th>Applicants</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody id="recruiter-jobs-list">
+                  <!-- Dynamically populated -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Applicants List for Selected Job -->
+          <div class="recruiter-applicants-card card" id="recruiter-applicants-card">
+            <div class="card-header">
+              <h3 id="recruiter-selected-job-title">Select a Job Posting</h3>
+              <span class="badge" id="recruiter-selected-job-count">0 Candidates</span>
+            </div>
+            <div class="applicants-list-wrapper" id="recruiter-applicants-list">
+              <div class="empty-state mini">
+                <i class="fa-solid fa-users"></i>
+                <p>Select an active job posting on the left to see applicant match scores.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW: AI SCREENER SANDBOX -->
+      <section id="sandbox-view" class="view-panel">
+        <div class="view-header">
+          <div>
+            <h1>AI Resume Screener Sandbox</h1>
+            <p class="text-muted">Instant screening sandbox. Paste a job description and parse a resume to see matching feedback immediately.</p>
+          </div>
+        </div>
+
+        <div class="sandbox-container">
+          <!-- Left Column: Input Panel -->
+          <div class="sandbox-input-panel card">
+            <div class="card-header">
+              <h3><i class="fa-solid fa-gears"></i> Input Parameters</h3>
+            </div>
+            <div class="card-body">
+              <div class="form-group">
+                <label class="form-label">Job Description Target</label>
+                <div class="radio-toggle-group">
+                  <label class="radio-label">
+                    <input type="radio" name="jd-source" value="existing" checked>
+                    <span>Use Posted Job</span>
+                  </label>
+                  <label class="radio-label">
+                    <input type="radio" name="jd-source" value="custom">
+                    <span>Custom Text</span>
+                  </label>
+                </div>
+              </div>
+
+              <!-- Selected Job Selector -->
+              <div class="form-group" id="sandbox-job-select-group">
+                <label for="sandbox-job-select" class="form-label">Select Job Posting</label>
+                <select id="sandbox-job-select" class="form-select">
+                  <!-- Loaded from active job list -->
+                </select>
+              </div>
+
+              <!-- Custom Job Description Input -->
+              <div class="form-group d-none" id="sandbox-custom-jd-group">
+                <label for="sandbox-custom-jd" class="form-label">Custom Job Description</label>
+                <textarea id="sandbox-custom-jd" class="form-control" rows="5" placeholder="Paste the job description here..."></textarea>
+                
+                <label for="sandbox-custom-keywords" class="form-label mt-2">Target Keywords (Comma-separated)</label>
+                <input type="text" id="sandbox-custom-keywords" class="form-control" placeholder="e.g. React, Docker, Python, Agile">
+              </div>
+
+              <hr class="divider">
+
+              <!-- Resume Upload Panel -->
+              <div class="form-group">
+                <label class="form-label">Resume Document</label>
+                <div class="file-drop-zone" id="sandbox-drop-zone">
+                  <i class="fa-solid fa-file-pdf upload-icon"></i>
+                  <p class="drop-text">Drag & drop your PDF or TXT resume here</p>
+                  <p class="drop-subtext">or click to browse local files</p>
+                  <input type="file" id="sandbox-file-input" accept=".pdf,.txt" class="d-none">
+                  <div id="sandbox-file-info" class="file-info-badge d-none">
+                    <span class="file-name">filename.pdf</span>
+                    <button type="button" class="btn-clear-file" id="btn-clear-sandbox-file"><i class="fa-solid fa-xmark"></i></button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Paste Resume Alternative -->
+              <div class="form-group">
+                <div class="accordion-header" id="toggle-paste-resume">
+                  <span class="text-muted"><i class="fa-solid fa-keyboard"></i> Or paste resume text manually</span>
+                  <i class="fa-solid fa-chevron-down toggle-icon"></i>
+                </div>
+                <div class="accordion-body d-none" id="paste-resume-body">
+                  <textarea id="sandbox-resume-text" class="form-control" rows="6" placeholder="Paste the candidate's resume text here..."></textarea>
+                </div>
+              </div>
+
+              <button class="btn btn-primary w-100 mt-4" id="btn-run-sandbox-screen">
+                <i class="fa-solid fa-wand-magic-sparkles"></i> Analyze Resume Match
+              </button>
+            </div>
+          </div>
+
+          <!-- Right Column: Results Display -->
+          <div class="sandbox-results-panel card" id="sandbox-results-card">
+            <div class="empty-state" id="sandbox-results-placeholder">
+              <i class="fa-solid fa-chart-pie"></i>
+              <h3>Awaiting Match Analysis</h3>
+              <p>Configure the job description and upload a resume on the left, then click 'Analyze Resume Match' to see the metrics.</p>
+            </div>
+
+            <!-- Analysis Dashboard (Initially Hidden) -->
+            <div class="analysis-results-container d-none" id="sandbox-analysis-results">
+              <div class="card-header">
+                <h3><i class="fa-solid fa-square-poll-vertical"></i> AI Screening Report</h3>
+              </div>
+              <div class="card-body">
+                <div class="score-overview-section">
+                  <div class="score-radial-wrapper">
+                    <svg class="progress-ring" width="120" height="120">
+                      <circle class="progress-ring-bg" stroke="rgba(0,0,0,0.06)" stroke-width="8" fill="transparent" r="50" cx="60" cy="60"/>
+                      <circle class="progress-ring-bar" id="sandbox-score-ring" stroke="#06b6d4" stroke-width="8" fill="transparent" r="50" cx="60" cy="60"/>
+                    </svg>
+                    <div class="score-display">
+                      <span class="score-value" id="sandbox-score-text">0%</span>
+                      <span class="score-label">Match Score</span>
+                    </div>
+                  </div>
+                  <div class="score-status-summary">
+                    <h4 id="sandbox-verdict-title">Review Recommended</h4>
+                    <p id="sandbox-verdict-desc">This candidate matches a moderate amount of job requirements. Highlighted gaps below should be evaluated.</p>
+                  </div>
+                </div>
+
+                <!-- Skill Categories Visualisation (Chart.js Radar) -->
+                <div class="chart-container-wrapper">
+                  <canvas id="skillsRadarChart"></canvas>
+                </div>
+
+                <!-- Keyword Match Badges -->
+                <div class="keywords-analysis-section">
+                  <h4>Keyword Comparison Analysis</h4>
+                  
+                  <div class="badge-group-title text-success"><i class="fa-solid fa-circle-check"></i> Matched Keywords (<span id="sandbox-matched-count">0</span>)</div>
+                  <div class="badge-cloud success-cloud" id="sandbox-matched-badges">
+                    <!-- Dynamic badges -->
+                  </div>
+
+                  <div class="badge-group-title text-danger"><i class="fa-solid fa-circle-xmark"></i> Missing Keywords (<span id="sandbox-missing-count">0</span>)</div>
+                  <div class="badge-cloud danger-cloud" id="sandbox-missing-badges">
+                    <!-- Dynamic badges -->
+                  </div>
+                </div>
+
+                <!-- Resume Text highlighting overlay -->
+                <div class="resume-highlight-section">
+                  <h4>Highlighted Resume Content</h4>
+                  <div class="sandbox-resume-highlighted-view highlighted-text-viewer" id="sandbox-resume-highlighted-view">
+                    <!-- Highlighted text will be rendered here -->
+                  </div>
+                </div>
+
+                <!-- Recommendations -->
+                <div class="recommendations-box">
+                  <h4><i class="fa-solid fa-lightbulb"></i> Optimization Recommendations</h4>
+                  <ul id="sandbox-recommendations-list">
+                    <!-- Dynamic list items -->
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- MODAL: POST JOB -->
+  <div class="modal-overlay" id="post-job-modal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h2><i class="fa-solid fa-plus-circle"></i> Create Job Vacancy</h2>
+        <button class="modal-close" id="btn-close-post-modal"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="modal-body">
+        <form id="post-job-form">
+          <div class="form-row">
+            <div class="form-group col-6">
+              <label for="modal-job-title" class="form-label">Job Title*</label>
+              <input type="text" id="modal-job-title" class="form-control" required placeholder="e.g. Lead React Developer">
+            </div>
+            <div class="form-group col-6">
+              <label for="modal-job-company" class="form-label">Company Name*</label>
+              <input type="text" id="modal-job-company" class="form-control" required placeholder="e.g. Acme Corp">
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group col-4">
+              <label for="modal-job-dept" class="form-label">Department*</label>
+              <select id="modal-job-dept" class="form-select" required>
+                <option value="Engineering">Engineering</option>
+                <option value="AI Engineering">AI Engineering</option>
+                <option value="DevOps / SRE">DevOps / SRE</option>
+                <option value="Design">Design</option>
+                <option value="Data Science">Data Science</option>
+              </select>
+            </div>
+            <div class="form-group col-4">
+              <label for="modal-job-location" class="form-label">Location*</label>
+              <input type="text" id="modal-job-location" class="form-control" required placeholder="e.g. Remote, US or San Francisco, CA">
+            </div>
+            <div class="form-group col-4">
+              <label for="modal-job-type" class="form-label">Job Type*</label>
+              <select id="modal-job-type" class="form-select" required>
+                <option value="Full-time">Full-time</option>
+                <option value="Part-time">Part-time</option>
+                <option value="Contract">Contract</option>
+                <option value="Internship">Internship</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group col-6">
+              <label for="modal-job-salary" class="form-label">Salary Range</label>
+              <input type="text" id="modal-job-salary" class="form-control" placeholder="e.g. $100,000 - $130,000">
+            </div>
+            <div class="form-group col-6">
+              <label for="modal-job-exp" class="form-label">Experience Required</label>
+              <input type="text" id="modal-job-exp" class="form-control" placeholder="e.g. 3+ years">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="modal-job-desc" class="form-label">Description*</label>
+            <textarea id="modal-job-desc" class="form-control" rows="4" required placeholder="Describe the role and responsibilities..."></textarea>
+          </div>
+
+          <div class="form-group">
+            <label for="modal-job-reqs" class="form-label">Requirements Summary*</label>
+            <textarea id="modal-job-reqs" class="form-control" rows="3" required placeholder="Outline core requirements..."></textarea>
+          </div>
+
+          <div class="form-group">
+            <label for="modal-job-keywords" class="form-label">Screening Keywords* (Comma-separated - Crucial for resume matching!)</label>
+            <input type="text" id="modal-job-keywords" class="form-control" required placeholder="e.g. React, Webpack, Node.js, GraphQL, Git">
+            <p class="form-help">Enter critical skills that the resume screening algorithm should look for in candidate profiles.</p>
+          </div>
+
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" id="btn-cancel-post-modal">Cancel</button>
+            <button type="submit" class="btn btn-success">Publish Vacancy</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: CANDIDATE REPORT (FOR RECRUITER VIEW) -->
+  <div class="modal-overlay" id="candidate-report-modal">
+    <div class="modal-box wide">
+      <div class="modal-header">
+        <h2><i class="fa-solid fa-file-lines"></i> Candidate Screening Report</h2>
+        <button class="modal-close" id="btn-close-report-modal"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="modal-body" id="modal-report-content">
+        <!-- Dynamically populated candidate screening data -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Load Scripts -->
+  <script src="app.js"></script>
+</body>
+</html>
